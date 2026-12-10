@@ -1,13 +1,5 @@
 [
   {
-    "image": "intramuros.webp",
-    "source": "https://commons.wikimedia.org/wiki/File:Fuerte_de_Santiago,_Manila,_Filipinas,_2023-08-26,_DD_30.jpg"
-  },
-  {
-    "image": "binondo.webp",
-    "source": "https://www.klook.com/en-PH/blog/dimsum-places-in-binondo/"
-  },
-  {
     "image": "venice.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Venice_Grand_Canal_Mall,_Taguig,_Aug_2026_(10).jpg"
   },
@@ -21,7 +13,7 @@
   },
   {
     "image": "moa.webp",
-    "source": "https://commons.wikimedia.org/wiki/File:Mall_of_Asia_Eye_on_New_Year’s_Day_2020.jpg"
+    "source": "https://commons.wikimedia.org/wiki/File:Mall_of_Asia_Eye_on_New_Year\u00e2\u20ac\u2122s_Day_2020.jpg"
   },
   {
     "image": "mind.webp",
@@ -78,5 +70,9 @@
   {
     "image": "tgif.webp",
     "source": "https://commons.wikimedia.org/wiki/File:TGI_Fridays_Philippines_dining3.jpg"
+  },
+  {
+    "image": "ikea.webp",
+    "source": "https://www.ikea.com/ph/en/customer-service/shopping-at-ikea/how-to-shop-at-ikea-pasay-city-pub16827e30/"
   }
 ]

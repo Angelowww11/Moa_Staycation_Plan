@@ -121,3 +121,42 @@
 @keyframes summary-rise{from{opacity:.5;transform:translateY(12px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:700px){.summary-trigger{left:14px;bottom:76px;padding:10px 13px;font-size:11px;gap:7px}.summary-trigger svg{width:16px;height:16px}.summary-backdrop{padding:10px}.summary-dialog{max-height:calc(100dvh - 20px)}.summary-head{padding:21px 20px 18px}.summary-head h2{font-size:32px}.summary-scroll th,.summary-scroll td{padding:10px 9px}.summary-scroll td:first-child{width:65px;font-size:10px}.summary-scroll td:last-child{font-size:11px;white-space:normal;min-width:93px}.summary-foot{padding:12px 20px}}
 @media(prefers-reduced-motion:reduce){.summary-trigger,.summary-backdrop,.summary-dialog{animation:none;transition:none}}
+/* Christmas travel album: pine covers, cranberry ribbons and mounted photographs. */
+:root{--pine:#123c34;--cranberry:#a42d42;--gold:#dcb96f;--winter:#e4eef0;--paper:#fffaf0}
+.header{border-bottom:4px solid var(--gold)}
+.album-note{font:italic 27px 'Fraunces',serif;color:#f1d397;transform:rotate(-5deg);margin:0 0 26px;display:inline-block;border-bottom:1px solid #edcf8b88;padding:0 15px 7px 0;animation:album-arrive .9s ease-out both}
+.hero-content{animation:album-arrive .8s ease-out both}
+.hero h1{ text-shadow:0 3px 24px #082b2a66}
+.hero-sticker{border-radius:3px;width:142px;height:156px;clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);border:0;background:var(--cranberry);padding-bottom:15px}
+.strip{background:var(--winter);border-bottom:1px solid #c6d7d8}
+.week{background:#e8eff0;background-image:repeating-linear-gradient(0deg,transparent,transparent 31px,#527c7b09 31px,#527c7b09 32px)}
+.day-rail{gap:12px;grid-template-columns:repeat(3,1fr)}
+.day-button{background:#fffcf4;border:1px solid #d5d8ca;border-top:8px solid var(--cranberry);border-radius:4px 4px 1px 1px;box-shadow:0 4px 0 #b7c5bf66;padding-top:17px;min-height:112px}
+.day-button::before,.day-button::after{content:'';position:absolute;top:-13px;width:4px;height:14px;background:#d1b274;border-radius:3px;box-shadow:1px 1px 1px #173b3244}
+.day-button::before{left:22%}.day-button::after{right:22%}
+.day-button .date{font-size:27px}.day-button.active{border-top-color:var(--gold);box-shadow:0 4px 0 #0b2d27}
+.day-detail{border-radius:3px 20px 20px 3px;border-left:7px solid var(--cranberry);background:#fffdf5;box-shadow:0 12px 0 -7px #e3d9c6,0 20px 40px #25483c15}
+.detail-top{color:var(--cranberry)}
+.quote-band{background:var(--cranberry);border-top:5px solid var(--gold);border-bottom:5px solid var(--gold)}
+.explore{background:#f0e9d8;background-image:radial-gradient(#8f694915 .7px,transparent .7px);background-size:7px 7px}
+.cards{gap:30px 24px;align-items:stretch}
+.place-card{border:1px solid #ded6c3;border-radius:4px 4px 15px 4px;box-shadow:3px 5px 0 #d7cdb749;overflow:hidden}
+.place-card:hover{transform:translateY(-6px);box-shadow:4px 12px 0 #d7cdb766,0 20px 35px #183c3112}
+.card-photo{margin:19px 18px 0;padding:7px 7px 16px;background:#fffdf5;transform:rotate(-1.2deg);box-shadow:0 4px 12px #24382c24}
+.place-card:nth-child(even) .card-photo{transform:rotate(1.2deg)}
+.photo-corner{position:absolute;z-index:2;bottom:0;right:0;width:29px;height:29px;background:linear-gradient(135deg,transparent 48%,#c5bca8 49%,#ebe2cc 54%);pointer-events:none}
+.card-photo-label{transform:rotate(0);left:10px;bottom:-10px;font-size:9px;letter-spacing:.12em}
+.card-meta{margin-top:8px;border-bottom:1px dashed #d9d4c5;font-size:10px}
+.card-body h3{font-size:30px;color:var(--pine)}
+.card-footer{background:#f5efdf;border-top:1px dashed #c8c4b1}
+.card-footer strong{color:var(--cranberry)}
+.card-footer::before{background:#f5efdf}
+.filters{padding:5px;border:1px solid #d1c9b6;border-radius:30px;background:#fffbf0}
+.filters button{border-color:transparent}.filters button.selected{background:var(--cranberry)}
+.budget{background:var(--winter)}.budget-panel{background:var(--pine);border-top:7px solid var(--gold);border-radius:4px 4px 18px 4px}
+.budget-panel .people{border-color:#76988b}.budget-panel>p,.budget-total small,.budget-total span{color:#d9e4d8}
+.summary-trigger{background:var(--cranberry)}
+@keyframes album-arrive{from{opacity:0;translate:0 15px}to{opacity:1;translate:0 0}}
+@media(max-width:1000px){.day-rail{display:flex;overflow:auto;padding:15px 2px 10px}.day-button{min-width:110px}}
+@media(max-width:700px){.album-note{font-size:21px;margin-bottom:24px}.hero-sticker{width:108px;height:120px}.cards{gap:25px}.card-photo{margin:17px 16px 0;height:210px}.day-detail{border-left-width:5px}.day-button{min-width:100px;min-height:100px}.day-button .date{font-size:23px}.section-heading>p{max-width:100%}.filters{border-radius:16px;gap:2px}.filters button{padding:10px 12px}.card-body h3{font-size:29px}}
+@media(prefers-reduced-motion:reduce){.album-note,.hero-content{animation:none}}
