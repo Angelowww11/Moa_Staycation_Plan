@@ -21,7 +21,7 @@ export function Opening({snow}){
  <section className="opening" aria-labelledby="opening-title">
   <div className="opening-caption"><span>OUR CHRISTMAS AWAY</span><span>26 DEC 2026 — 03 JAN 2027</span></div>
   <div className="kinetic-title"><h1 id="opening-title" className="sr-only">Manila, all lit up.</h1>
-   <svg className="holiday-thread" viewBox="0 0 1440 560" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1080 -20 C1260 130 1290 340 1030 420 C690 530 220 570 260 340 C280 210 510 220 575 320 C630 420 420 520 340 560"/></svg>
+   <svg className="holiday-thread" viewBox="0 0 1440 560" preserveAspectRatio="none" aria-hidden="true"><path d="M340 560 C420 520 630 420 575 320 C510 220 280 210 260 340 C220 570 690 530 1030 420 C1290 340 1260 130 1080 -20"/></svg>
    {['MANILA,','ALL LIT','UP.'].map((word,i)=><div className={`kinetic-row row-${i}`} key={word} aria-hidden="true"><div className="kinetic-track">{[0,1,2,3,4].map(n=><span className={n===2?'solid-word':''} key={n}>{word}</span>)}</div></div>)}
    <span className="opening-handwritten" aria-hidden="true">Pasko sa Maynila</span>
   </div>
@@ -46,7 +46,8 @@ export function useHolidayMotion(root,enabled,tab,query,day){
    gsap.utils.toArray('.kinetic-track').forEach((track,i)=>{
     gsap.fromTo(track,{x:()=>window.innerWidth*(i===1?.04:-.04)},{x:()=>window.innerWidth*(i===1?-.14:.14),ease:'none',scrollTrigger:{trigger:'.opening',start:'top top',end:'bottom top',scrub:.55,invalidateOnRefresh:true}});
    });
-   gsap.fromTo('.holiday-thread path',{strokeDashoffset:1},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'.opening',start:'top 30%',end:'bottom top',scrub:.5}});
+   const thread=root.current?.querySelector('.holiday-thread path');
+   if(thread){const length=thread.getTotalLength();gsap.fromTo(thread,{strokeDasharray:`${length} ${length}`,strokeDashoffset:length},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'.opening',start:'top top',end:'bottom top',scrub:.2,invalidateOnRefresh:true}})}
    gsap.fromTo('.cinema-hero',{clipPath:desktop?'inset(9% 12% 9% 12% round 180px)':'inset(4% 5% 4% 5% round 65px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:'.cinema-hero',start:'top 95%',end:'top 15%',scrub:.65}});
    gsap.fromTo('.cinema-hero .hero-image',{scale:1.2,yPercent:-5},{scale:1,yPercent:8,ease:'none',scrollTrigger:{trigger:'.cinema-hero',start:'top bottom',end:'bottom top',scrub:.65}});
    gsap.utils.toArray('.section-heading h2,.reel-heading h2,.holiday h2').forEach(el=>{

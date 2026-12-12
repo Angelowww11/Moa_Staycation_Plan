@@ -7,8 +7,8 @@
 .opening-caption{display:flex;justify-content:space-between;padding:0 4.2vw;font-size:10px;font-weight:600;letter-spacing:.17em}
 .kinetic-title{position:relative;margin:28px 0 35px}
 .kinetic-row{position:relative;height:clamp(95px,13vw,215px);display:flex;align-items:center;justify-content:center;overflow:visible}
-.holiday-thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.4}
-.holiday-thread path{fill:none;stroke:#caa369;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.holiday-thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.72}
+.holiday-thread path{fill:none;stroke:#caa369;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:2212 2212;stroke-dashoffset:2212}
 .kinetic-track{flex:none;display:flex;align-items:center;justify-content:center;gap:.15em;font:800 clamp(115px,16vw,260px)/.82 'Barlow Condensed',sans-serif;letter-spacing:-.035em;white-space:nowrap;will-change:transform}
 .kinetic-track>span{color:transparent;-webkit-text-stroke:1px #153f3450}
 .kinetic-track .solid-word{color:var(--holiday-pine);-webkit-text-stroke:0}
@@ -86,7 +86,8 @@ body.effects-paused .reel-panel{position:relative;height:80svh;min-height:430px}
  .quote-band{padding:45px 24px}.quote-band p{font-size:36px}.quote-art{display:none}.explore::before{width:170px;height:125px;right:-45px;opacity:.5}.explore .section-heading{padding-top:15px}.toolbar{align-items:stretch;gap:22px;margin-bottom:28px}.filters{gap:5px}.filters button{font-size:10px;padding:10px 13px}.search{font-size:12px}.cards{gap:38px}.card-photo,.place-card:nth-child(even) .card-photo{height:245px}.card-body h3{font-size:30px}.card-body{padding:18px 0 22px}.card-body>p{font-size:13px}.card-footer strong{font-size:15px}.card-footer a{font-size:11px}.card-garland{width:80px;height:55px;left:-4px;top:-7px}
  .summary-trigger{bottom:78px;left:14px;padding:10px 13px;font-size:11px}
 }
-@media(prefers-reduced-motion:reduce){.arrival-screen{display:none}.kinetic-track{will-change:auto}.reel-panel{position:relative;height:75svh;min-height:430px}.reel-stage{height:auto;min-height:0;overflow:visible}.reel-progress{display:none}.hero-image{transform:none!important}}
+@media(prefers-reduced-motion:reduce){.arrival-screen{display:none}.kinetic-track{will-change:auto}.holiday-thread path{stroke-dashoffset:0}.reel-panel{position:relative;height:75svh;min-height:430px}.reel-stage{height:auto;min-height:0;overflow:visible}.reel-progress{display:none}.hero-image{transform:none!important}}
+body.effects-paused .holiday-thread path{stroke-dashoffset:0}
 
 /* One calm motion language connects the itinerary, cards, and controls. */
 .header nav a,.header-cta,.opening-foot a,.button,.card-link,.reel-caption>a,.footer-note a{transition:color .55s ease,opacity .55s ease,background-color .55s ease,border-color .55s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
