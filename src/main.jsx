@@ -46,7 +46,7 @@ function App(){
  const pageRef=useRef(null);
  const [tab,setTab]=useState('All'); const [query,setQuery]=useState(''); const [saved,setSaved]=useState(()=>{try{return JSON.parse(localStorage.getItem('manila-saved-v1')||'[]')}catch{return []}}); const [day,setDay]=useState(0); const [people,setPeople]=useState(1); const [snow,setSnow]=useState(true); const [summaryOpen,setSummaryOpen]=useState(false);
  useEffect(()=>{document.body.classList.toggle('effects-paused',!snow);return()=>document.body.classList.remove('effects-paused')},[snow]);
- useHolidayMotion(pageRef,snow,tab,query);
+ useHolidayMotion(pageRef,snow,tab,query,day);
  const filtered=useMemo(()=>items.filter(x=>(tab==='All'||x.type===tab)&&`${x.name} ${x.area} ${x.tag}`.toLowerCase().includes(query.toLowerCase())),[tab,query]);
  const chosen=items.filter(x=>saved.includes(x.id)); const total=chosen.reduce((a,x)=>a+x.low,0)*people; const totalHigh=chosen.reduce((a,x)=>a+x.high,0)*people;
  const toggle=id=>setSaved(prev=>{const next=prev.includes(id)?prev.filter(x=>x!==id):[...prev,id];localStorage.setItem('manila-saved-v1',JSON.stringify(next));return next});

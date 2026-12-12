@@ -87,3 +87,38 @@ body.effects-paused .reel-panel{position:relative;height:80svh;min-height:430px}
  .summary-trigger{bottom:78px;left:14px;padding:10px 13px;font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.arrival-screen{display:none}.kinetic-track{will-change:auto}.reel-panel{position:relative;height:75svh;min-height:430px}.reel-stage{height:auto;min-height:0;overflow:visible}.reel-progress{display:none}.hero-image{transform:none!important}}
+
+/* One calm motion language connects the itinerary, cards, and controls. */
+.header nav a,.header-cta,.opening-foot a,.button,.card-link,.reel-caption>a,.footer-note a{transition:color .55s ease,opacity .55s ease,background-color .55s ease,border-color .55s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+.header nav a{position:relative}
+.header nav a::after{content:"";position:absolute;left:0;right:100%;bottom:-7px;height:1px;background:currentColor;transition:right .7s cubic-bezier(.2,.8,.2,1)}
+.header nav a:hover::after,.header nav a:focus-visible::after{right:0}
+.opening-handwritten{animation:holiday-note-drift 7s ease-in-out infinite alternate}
+@keyframes holiday-note-drift{from{transform:translateY(-3px) rotate(-10deg)}to{transform:translateY(5px) rotate(-8deg)}}
+.day-button{transition:color .65s ease,background-color .65s ease,border-color .65s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
+.day-button:hover{transform:translateY(-4px)}
+.day-detail{animation-duration:.85s}
+.timeline-stop{transition:background-color .5s ease,padding .6s cubic-bezier(.2,.8,.2,1)}
+.timeline-stop:hover{background:#edf0e880;padding-left:9px}
+.quote-art img{animation-duration:7s}
+.place-card{transform:translateY(0);transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .8s ease}
+.place-card:hover{transform:translateY(-7px);filter:drop-shadow(0 14px 18px #153f3412)}
+.card-photo{overflow:hidden}
+.card-photo img{transition:transform 1.15s cubic-bezier(.2,.8,.2,1),filter 1.15s ease}
+.card-garland{animation:card-ornament-sway 7.5s ease-in-out infinite alternate}
+.place-card:nth-child(3n+2) .card-garland{animation-delay:-2.5s}
+.place-card:nth-child(3n+3) .card-garland{animation-delay:-5s}
+.filters button,.search,.save,.mini-add,.people button,.selected-list button,.summary-trigger,.summary-close{transition:color .55s ease,background-color .55s ease,border-color .55s ease,box-shadow .55s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.filters button:hover,.save:hover,.mini-add:hover,.people button:not(:disabled):hover,.summary-close:hover{transform:translateY(-3px)}
+.filters button:hover{border-color:var(--holiday-pine)}
+.search:focus-within{border-color:var(--holiday-red);box-shadow:0 2px 0 var(--holiday-red)}
+.card-footer a:hover,.reel-caption>a:hover,.button:hover{transform:translateY(-3px)}
+.summary-trigger:hover{transform:translateY(-4px);box-shadow:0 12px 28px #14362d45}
+.holiday-list>a{transition:padding .7s cubic-bezier(.2,.8,.2,1),border-color .6s ease}
+.holiday-list>a:hover{padding-left:10px;border-color:#d3b983}
+.reel-caption>a{transition:background-color .7s ease,transform .7s cubic-bezier(.2,.8,.2,1),border-color .7s ease}
+.reel-caption>a:hover{background:#fff2d91c;border-color:#f4dba8}
+.budget-panel,.selected-list{transition:transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .8s ease}
+.budget-panel:hover,.selected-list:hover{transform:translateY(-5px);box-shadow:0 18px 38px #153f3415}
+.particles i{animation-duration:13s}
+@media(prefers-reduced-motion:reduce){.opening-handwritten{animation:none}.day-button:hover,.place-card:hover,.filters button:hover,.save:hover,.mini-add:hover,.people button:not(:disabled):hover,.summary-close:hover,.summary-trigger:hover,.card-footer a:hover,.reel-caption>a:hover,.button:hover,.budget-panel:hover,.selected-list:hover{transform:none}.place-card,.day-button,.timeline-stop,.card-photo img,.card-garland,.quote-art img,.header nav a::after,.header nav a,.header-cta,.opening-foot a,.button,.card-link,.reel-caption>a,.footer-note a,.filters button,.search,.save,.mini-add,.people button,.selected-list button,.summary-trigger,.summary-close,.holiday-list>a,.budget-panel,.selected-list{transition:none}}
