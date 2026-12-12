@@ -1,0 +1,77 @@
+import React,{useState} from 'react';
+import gsap from 'gsap';
+import {ScrollTrigger} from 'gsap/ScrollTrigger';
+import {useGSAP} from '@gsap/react';
+import {ArrowDown,ArrowUpRight} from 'lucide-react';
+
+gsap.registerPlugin(ScrollTrigger,useGSAP);
+
+export function Opening({snow}){
+ const [intro,setIntro]=useState(()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('manila-intro-v2'));
+ useGSAP(()=>{
+  if(!intro)return;
+  sessionStorage.setItem('manila-intro-v2','1');
+  const tl=gsap.timeline({onComplete:()=>setIntro(false)});
+  tl.from('.arrival-word span',{yPercent:110,stagger:.06,duration:.65,ease:'power3.out'})
+   .fromTo('.arrival-line',{scaleX:0},{scaleX:1,duration:.7},0)
+   .to('.arrival-screen',{yPercent:-100,duration:.75,ease:'power3.inOut'},1.05);
+ },{dependencies:[intro],revertOnUpdate:true});
+ return <>{intro&&<div className="arrival-screen"><div className="arrival-word" aria-label="Manila"><span>MA</span><span>NI</span><span>LA.</span></div><p>CHRISTMAS WITH THE FAMILY</p><div className="arrival-line"/><button onClick={()=>setIntro(false)}>Skip intro <ArrowUpRight size={14}/></button></div>}
+ <section className="opening" aria-labelledby="opening-title">
+  <div className="opening-caption"><span>OUR CHRISTMAS AWAY</span><span>26 DEC 2026 — 03 JAN 2027</span></div>
+  <div className="kinetic-title"><h1 id="opening-title" className="sr-only">Manila, all lit up.</h1>
+   <svg className="holiday-thread" viewBox="0 0 1440 560" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M1080 -20 C1260 130 1290 340 1030 420 C690 530 220 570 260 340 C280 210 510 220 575 320 C630 420 420 520 340 560"/></svg>
+   {['MANILA,','ALL LIT','UP.'].map((word,i)=><div className={`kinetic-row row-${i}`} key={word} aria-hidden="true"><div className="kinetic-track">{[0,1,2,3,4].map(n=><span className={n===2?'solid-word':''} key={n}>{word}</span>)}</div></div>)}
+   <span className="opening-handwritten" aria-hidden="true">Pasko sa Maynila</span>
+  </div>
+  <div className="opening-foot"><p>A few days around Manila with the family.<br/>Good food. Time together. No rush.</p><a href="#week">Make room for a little holiday <ArrowDown size={18}/></a></div>
+ </section>
+ <section className="hero cinema-hero" aria-label="Christmas by Manila Bay"><div className="hero-image" role="img" aria-label="Festive Manila Bay at blue hour"/><div className="hero-shade"/><div className="hero-content"><span className="section-label">PASAY · TAGUIG · PARAÑAQUE</span><h2><span>Stay close.</span><br/><em>Make a week of it.</em></h2><p>Find somewhere to eat, choose an activity, and check the budget before heading out.</p><div className="hero-actions"><a className="button primary" href="#week">Explore the week <ArrowDown size={17}/></a><a className="button text" href="#explore">Browse every stop <ArrowUpRight size={17}/></a></div></div><span className="hero-edition">THE FAMILY HOLIDAY EDITION / 2026</span>{snow&&<div className="particles" aria-hidden="true">{Array.from({length:20},(_,i)=><i key={i} style={{'--i':i,'--d':`${(i*1.7)%8}s`}}/>)}</div>}</section></>;
+}
+
+export function DestinationReel({items,photoFor}){
+ const picks=['okada','venice','newport'].map(id=>items.find(x=>x.id===id));
+ return <section className="destination-reel" aria-labelledby="reel-title"><div className="reel-heading"><div><span className="section-label">A FEW PLACES TO PICTURE</span><h2 id="reel-title">Out for the evening.</h2></div><p>Leave some space between the plans.<br/>Pick one place and enjoy being there.</p></div><div className="reel-stage">{picks.map((x,i)=><article className="reel-panel" key={x.id}><img src={photoFor(x.id)} alt={x.name} loading="eager" decoding="async"/><div className="reel-shade"/><span className="reel-index">0{i+1} <span>/ 03</span></span><div className="reel-caption"><div><span>{x.area} · {x.tag}</span><h3>{x.name}</h3></div><a href={x.source} target="_blank" rel="noopener noreferrer">Take a look <ArrowUpRight size={17}/><span className="sr-only"> at {x.name}</span></a></div></article>)}<div className="reel-progress" aria-hidden="true"><span/></div></div></section>;
+}
+
+export function useHolidayMotion(root,enabled,tab,query){
+ useGSAP(()=>{
+  const mm=gsap.matchMedia();
+  mm.add({all:'(min-width: 0px)',desktop:'(min-width: 801px)',reduce:'(prefers-reduced-motion: reduce)'},context=>{
+   if(context.conditions.reduce||!enabled)return;
+   const desktop=context.conditions.desktop;
+   gsap.from('.opening-caption,.opening-foot',{opacity:0,y:15,stagger:.1,duration:.8,delay:.15});
+   gsap.utils.toArray('.kinetic-track').forEach((track,i)=>{
+    gsap.fromTo(track,{x:()=>window.innerWidth*(i===1?.04:-.04)},{x:()=>window.innerWidth*(i===1?-.14:.14),ease:'none',scrollTrigger:{trigger:'.opening',start:'top top',end:'bottom top',scrub:1,invalidateOnRefresh:true}});
+   });
+   gsap.fromTo('.holiday-thread path',{strokeDashoffset:1},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'.opening',start:'top 30%',end:'bottom top',scrub:1}});
+   gsap.fromTo('.cinema-hero',{clipPath:desktop?'inset(9% 12% 9% 12% round 180px)':'inset(4% 5% 4% 5% round 65px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:'.cinema-hero',start:'top 95%',end:'top 15%',scrub:1}});
+   gsap.fromTo('.cinema-hero .hero-image',{scale:1.2,yPercent:-5},{scale:1,yPercent:8,ease:'none',scrollTrigger:{trigger:'.cinema-hero',start:'top bottom',end:'bottom top',scrub:1}});
+   gsap.utils.toArray('.section-heading h2,.reel-heading h2,.holiday h2').forEach(el=>{
+    gsap.from(el,{y:40,opacity:0,clipPath:'inset(0 0 100% 0)',duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}});
+   });
+   const panels=gsap.utils.toArray('.reel-panel');
+   if(desktop){
+    gsap.set(panels.slice(1),{clipPath:'inset(100% 0 0 0)'});
+    const tl=gsap.timeline({scrollTrigger:{trigger:'.reel-stage',start:'top top',end:()=>'+='+Math.round(window.innerHeight*2.4),pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
+    panels.forEach((panel,i)=>{if(i){tl.to(panel,{clipPath:'inset(0% 0 0 0)',duration:1,ease:'none'},i-0.2).fromTo(panel.querySelector('img'),{scale:1.14},{scale:1,duration:1.3,ease:'none'},i-0.2).from(panel.querySelector('.reel-caption'),{y:35,opacity:0,duration:.45},i+.15)}});
+    tl.to('.reel-progress span',{scaleX:1,duration:tl.duration(),ease:'none'},0);
+    const updateAccess=()=>{const active=Math.min(panels.length-1,Math.max(0,Math.floor(tl.time()+.2)));panels.forEach((panel,i)=>{panel.inert=i!==active;panel.setAttribute('aria-hidden',String(i!==active))})};
+    tl.eventCallback('onUpdate',updateAccess);updateAccess();
+   }else{
+    panels.forEach(panel=>gsap.from(panel.querySelector('img'),{scale:1.12,ease:'none',scrollTrigger:{trigger:panel,start:'top bottom',end:'bottom top',scrub:.5}}));
+   }
+   const refresh=()=>ScrollTrigger.refresh();
+   window.addEventListener('load',refresh,{once:true});
+   document.fonts.ready.then(()=>{if(root.current)ScrollTrigger.refresh()});
+   return()=>{window.removeEventListener('load',refresh);panels.forEach(panel=>{panel.inert=false;panel.removeAttribute('aria-hidden')})};
+  });
+  return()=>mm.revert();
+ },{scope:root,dependencies:[enabled],revertOnUpdate:true});
+ useGSAP(()=>{
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!enabled||reduced)return;
+  gsap.utils.toArray('.place-card').forEach((card,i)=>gsap.from(card,{y:45,opacity:0,duration:.65,delay:(i%3)*.06,ease:'power2.out',scrollTrigger:{trigger:card,start:'top 97%',once:true}}));
+  ScrollTrigger.refresh();
+ },{scope:root,dependencies:[enabled,tab,query],revertOnUpdate:true});
+}
