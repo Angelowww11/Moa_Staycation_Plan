@@ -8,7 +8,7 @@
 .kinetic-title{position:relative;margin:28px 0 35px}
 .kinetic-row{position:relative;height:clamp(95px,13vw,215px);display:flex;align-items:center;justify-content:center;overflow:visible}
 .holiday-thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.4}
-.holiday-thread path{fill:none;stroke:#caa369;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.holiday-thread path{fill:none;stroke:#caa369;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
 .kinetic-track{flex:none;display:flex;align-items:center;justify-content:center;gap:.15em;font:800 clamp(115px,16vw,260px)/.82 'Barlow Condensed',sans-serif;letter-spacing:-.035em;white-space:nowrap;will-change:transform}
 .kinetic-track>span{color:transparent;-webkit-text-stroke:1px #153f3450}
 .kinetic-track .solid-word{color:var(--holiday-pine);-webkit-text-stroke:0}
@@ -18,7 +18,7 @@
 .opening-foot p{font-size:13px;line-height:1.65;margin:0;color:#4c655a}
 .opening-foot a{display:flex;align-items:center;gap:24px;font-size:12px;border-bottom:1px solid #153f3450;padding-bottom:10px}
 .cinema-hero{height:90svh;min-height:640px;max-height:1050px;overflow:hidden;background:#153f34}
-.cinema-hero .hero-image{inset:-8% 0;background-position:center 60%;will-change:transform}
+.cinema-hero .hero-image{inset:-8% 0;background-image:url('./assets/manila-christmas.webp');background-position:center 60%;will-change:transform}
 .cinema-hero .hero-shade{background:linear-gradient(0deg,#061f25d9,transparent 80%),linear-gradient(90deg,#09292388,transparent 75%)}
 .cinema-hero .hero-content{margin:0 6.5vw;max-width:800px;padding:0;align-self:end;margin-bottom:100px;animation:none}
 .cinema-hero .section-label{color:#eed9ac;margin-bottom:26px;font-size:10px;letter-spacing:.2em}
@@ -30,7 +30,7 @@
 .arrival-screen{position:fixed;z-index:200;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:var(--holiday-pine);color:#f9ecd2;pointer-events:none}
 .arrival-word{font:400 clamp(60px,13vw,160px)/1.1 'Fraunces',serif;letter-spacing:-.06em;overflow:hidden;display:flex}
 .arrival-word span{display:inline-block}.arrival-screen p{font-size:9px;letter-spacing:.3em;margin-top:25px}
-.arrival-line{position:absolute;bottom:45px;left:5vw;right:5vw;height:1px;background:var(--holiday-gold);transform-origin:left}
+.arrival-line{position:absolute;bottom:45px;left:5vw;right:5vw;height:1px;background:var(--holiday-gold);transform:scaleX(0);transform-origin:left center;will-change:transform}
 .arrival-screen button{position:absolute;bottom:70px;right:5vw;border:1px solid #f9ecd299;border-radius:30px;color:inherit;background:none;display:flex;align-items:center;gap:12px;padding:10px 17px;pointer-events:auto;font-size:11px}
 .strip{background:var(--holiday-paper);padding:25px 6.5vw;border-bottom:1px solid #153f3420}
 .section{padding-left:6.5vw;padding-right:6.5vw}.section h2{font-size:clamp(42px,5.4vw,78px)}
@@ -121,4 +121,6 @@ body.effects-paused .reel-panel{position:relative;height:80svh;min-height:430px}
 .budget-panel,.selected-list{transition:transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .8s ease}
 .budget-panel:hover,.selected-list:hover{transform:translateY(-5px);box-shadow:0 18px 38px #153f3415}
 .particles i{animation-duration:13s}
+.week::after{filter:drop-shadow(0 10px 14px #21432b32);animation-duration:7s}
+@keyframes tree-glow{from{opacity:.62}to{opacity:.9}}
 @media(prefers-reduced-motion:reduce){.opening-handwritten{animation:none}.day-button:hover,.place-card:hover,.filters button:hover,.save:hover,.mini-add:hover,.people button:not(:disabled):hover,.summary-close:hover,.summary-trigger:hover,.card-footer a:hover,.reel-caption>a:hover,.button:hover,.budget-panel:hover,.selected-list:hover{transform:none}.place-card,.day-button,.timeline-stop,.card-photo img,.card-garland,.quote-art img,.header nav a::after,.header nav a,.header-cta,.opening-foot a,.button,.card-link,.reel-caption>a,.footer-note a,.filters button,.search,.save,.mini-add,.people button,.selected-list button,.summary-trigger,.summary-close,.holiday-list>a,.budget-panel,.selected-list{transition:none}}
