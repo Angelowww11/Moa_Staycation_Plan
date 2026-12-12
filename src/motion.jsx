@@ -63,8 +63,9 @@ export function useHolidayMotion(root,enabled,tab,query,day){
     tl.eventCallback('onUpdate',updateAccess);updateAccess();
    }else{
    panels.forEach(panel=>{
-    gsap.from(panel.querySelector('img'),{scale:1.14,ease:'none',scrollTrigger:{trigger:panel,start:'top bottom',end:'bottom top',scrub:.8}});
-    gsap.from(panel.querySelector('.reel-caption'),{y:36,opacity:0,duration:1.1,delay:.2,ease:'power2.out',scrollTrigger:{trigger:panel,start:'top 72%',once:true}});
+    gsap.fromTo(panel,{autoAlpha:0,y:44},{autoAlpha:1,y:0,ease:'none',scrollTrigger:{trigger:panel,start:'top 88%',end:'top 48%',scrub:true,invalidateOnRefresh:true}});
+    gsap.fromTo(panel.querySelector('img'),{scale:1.1},{scale:1,ease:'none',scrollTrigger:{trigger:panel,start:'top bottom',end:'bottom top',scrub:true,invalidateOnRefresh:true}});
+    gsap.fromTo(panel.querySelector('.reel-caption'),{y:22,autoAlpha:0},{y:0,autoAlpha:1,ease:'none',scrollTrigger:{trigger:panel,start:'top 72%',end:'top 48%',scrub:true,invalidateOnRefresh:true}});
    });
    }
    document.fonts.ready.then(()=>{if(root.current)ScrollTrigger.refresh()});
