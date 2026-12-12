@@ -54,20 +54,12 @@ export function useHolidayMotion(root,enabled,tab,query,day){
     gsap.from(el,{y:38,opacity:0,clipPath:'inset(0 0 100% 0)',duration:.95,delay:.08,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%',once:true}});
    });
    const panels=gsap.utils.toArray('.reel-panel');
-   if(desktop){
-    gsap.set(panels.slice(1),{clipPath:'inset(100% 0 0 0)'});
-    const tl=gsap.timeline({scrollTrigger:{trigger:'.reel-stage',start:'top top',end:()=>'+='+Math.round(window.innerHeight*3.6),pin:true,scrub:.65,anticipatePin:1,invalidateOnRefresh:true}});
-    panels.forEach((panel,i)=>{if(i){const at=(i-1)*1.35;tl.to(panel,{clipPath:'inset(0% 0 0 0)',duration:1.05,ease:'none'},at).fromTo(panel.querySelector('img'),{scale:1.16},{scale:1,duration:1.55,ease:'none'},at).from(panel.querySelector('.reel-caption'),{y:42,opacity:0,duration:.7},at+.35)}});
-    tl.to('.reel-progress span',{scaleX:1,duration:tl.duration(),ease:'none'},0);
-    const updateAccess=()=>{const active=Math.min(panels.length-1,Math.max(0,Math.floor(tl.time()+.2)));panels.forEach((panel,i)=>{panel.inert=i!==active;panel.setAttribute('aria-hidden',String(i!==active))})};
-    tl.eventCallback('onUpdate',updateAccess);updateAccess();
-   }else{
-   panels.forEach(panel=>{
-    gsap.fromTo(panel,{autoAlpha:0,y:44},{autoAlpha:1,y:0,ease:'none',scrollTrigger:{trigger:panel,start:'top 88%',end:'top 48%',scrub:true,invalidateOnRefresh:true}});
-    gsap.fromTo(panel.querySelector('img'),{scale:1.1},{scale:1,ease:'none',scrollTrigger:{trigger:panel,start:'top bottom',end:'bottom top',scrub:true,invalidateOnRefresh:true}});
-    gsap.fromTo(panel.querySelector('.reel-caption'),{y:22,autoAlpha:0},{y:0,autoAlpha:1,ease:'none',scrollTrigger:{trigger:panel,start:'top 72%',end:'top 48%',scrub:true,invalidateOnRefresh:true}});
-   });
-   }
+   gsap.set(panels.slice(1),{clipPath:'inset(100% 0 0 0)'});
+   const tl=gsap.timeline({scrollTrigger:{trigger:'.reel-stage',start:'top top',end:()=>'+='+Math.round(window.innerHeight*3.6),pin:true,scrub:.65,anticipatePin:1,invalidateOnRefresh:true}});
+   panels.forEach((panel,i)=>{if(i){const at=(i-1)*1.35;tl.to(panel,{clipPath:'inset(0% 0 0 0)',duration:1.05,ease:'none'},at).fromTo(panel.querySelector('img'),{scale:1.16},{scale:1,duration:1.55,ease:'none'},at).from(panel.querySelector('.reel-caption'),{y:42,opacity:0,duration:.7},at+.35)}});
+   tl.to('.reel-progress span',{scaleX:1,duration:tl.duration(),ease:'none'},0);
+   const updateAccess=()=>{const active=Math.min(panels.length-1,Math.max(0,Math.floor(tl.time()+.2)));panels.forEach((panel,i)=>{panel.inert=i!==active;panel.setAttribute('aria-hidden',String(i!==active))})};
+   tl.eventCallback('onUpdate',updateAccess);updateAccess();
    document.fonts.ready.then(()=>{if(root.current)ScrollTrigger.refresh()});
    return()=>{panels.forEach(panel=>{panel.inert=false;panel.removeAttribute('aria-hidden')})};
   });
