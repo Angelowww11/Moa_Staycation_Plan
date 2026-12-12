@@ -23,7 +23,7 @@ export function Opening({snow}){
   <div className="kinetic-title"><h1 id="opening-title" className="sr-only">Manila, all lit up.</h1>
    <svg className="holiday-thread" viewBox="0 0 1440 560" preserveAspectRatio="none" aria-hidden="true"><path d="M340 560 C420 520 630 420 575 320 C510 220 280 210 260 340 C220 570 690 530 1030 420 C1290 340 1260 130 1080 -20"/></svg>
    {['MANILA,','ALL LIT','UP.'].map((word,i)=><div className={`kinetic-row row-${i}`} key={word} aria-hidden="true"><div className="kinetic-track">{[0,1,2,3,4].map(n=><span className={n===2?'solid-word':''} key={n}>{word}</span>)}</div></div>)}
-   <span className="opening-handwritten" aria-hidden="true">Pasko sa Maynila</span>
+   <span className="opening-handwritten" aria-hidden="true"><span>Pasko sa</span><strong>Maynila</strong></span>
   </div>
   <div className="opening-foot"><p>A few days around Manila with the family.<br/>Good food. Time together. No rush.</p><a href="#week">Make room for a little holiday <ArrowDown size={18}/></a></div>
  </section>
