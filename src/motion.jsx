@@ -43,11 +43,11 @@ export function useHolidayMotion(root,enabled,tab,query,day){
    const desktop=context.conditions.desktop;
    gsap.from('.header',{opacity:0,y:-18,duration:1,delay:.3,ease:'power2.out'});
    gsap.from('.opening-caption,.opening-foot',{opacity:0,y:22,stagger:.2,duration:1.2,delay:.4,ease:'power2.out'});
-   gsap.utils.toArray('.kinetic-track').forEach((track,i)=>{
-    gsap.fromTo(track,{x:()=>window.innerWidth*(i===1?.04:-.04)},{x:()=>window.innerWidth*(i===1?-.14:.14),ease:'none',scrollTrigger:{trigger:'.opening',start:'top top',end:'bottom top',scrub:.55,invalidateOnRefresh:true}});
-   });
+   const tracks=gsap.utils.toArray('.kinetic-track',root.current);
    const thread=root.current?.querySelector('.holiday-thread path');
-   if(thread){const length=thread.getTotalLength();gsap.fromTo(thread,{strokeDasharray:`${length} ${length}`,strokeDashoffset:length},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:'.opening',start:'top top',end:'bottom top',scrub:.2,invalidateOnRefresh:true}})}
+   const openingMotion=gsap.timeline({scrollTrigger:{trigger:'.opening',start:'top top',end:()=>`+=${Math.round(window.innerHeight*(desktop?1.45:1.2))}`,pin:true,scrub:.45,anticipatePin:1,invalidateOnRefresh:true}});
+   tracks.forEach((track,i)=>openingMotion.fromTo(track,{x:()=>window.innerWidth*(i===1?.04:-.04)},{x:()=>window.innerWidth*(i===1?-.14:.14),duration:1,ease:'none'},0));
+   if(thread){const length=thread.getTotalLength();openingMotion.fromTo(thread,{strokeDasharray:`${length} ${length}`,strokeDashoffset:length},{strokeDashoffset:0,duration:1,ease:'none'},0)}
    gsap.fromTo('.cinema-hero',{clipPath:desktop?'inset(9% 12% 9% 12% round 180px)':'inset(4% 5% 4% 5% round 65px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:'.cinema-hero',start:'top 95%',end:'top 15%',scrub:.65}});
    gsap.fromTo('.cinema-hero .hero-image',{scale:1.2,yPercent:-5},{scale:1,yPercent:8,ease:'none',scrollTrigger:{trigger:'.cinema-hero',start:'top bottom',end:'bottom top',scrub:.65}});
    gsap.utils.toArray('.section-heading h2,.reel-heading h2,.holiday h2').forEach(el=>{
