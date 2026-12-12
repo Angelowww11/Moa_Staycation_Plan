@@ -13,7 +13,7 @@
 .kinetic-track>span{color:transparent;-webkit-text-stroke:1px #153f3450}
 .kinetic-track .solid-word{color:var(--holiday-pine);-webkit-text-stroke:0}
 .row-1 .solid-word{color:var(--holiday-red)}
-.opening-handwritten{position:absolute;z-index:4;top:41%;left:60%;font:italic clamp(28px,3.5vw,46px)/1 'Fraunces',serif;color:#9a7133;transform:rotate(-8deg);white-space:nowrap;pointer-events:none;text-shadow:0 2px 0 var(--holiday-paper),0 -2px 0 var(--holiday-paper),2px 0 0 var(--holiday-paper),-2px 0 0 var(--holiday-paper)}
+.opening-handwritten{position:absolute;z-index:4;top:41%;left:60%;font:italic clamp(28px,3.5vw,46px)/1 'Fraunces',serif;color:#9a7133;transform:rotate(-8deg);white-space:nowrap;pointer-events:none}
 .opening-foot{display:flex;justify-content:space-between;align-items:end;gap:25px;padding:0 4.2vw}
 .opening-foot p{font-size:13px;line-height:1.65;margin:0;color:#4c655a}
 .opening-foot a{display:flex;align-items:center;gap:24px;font-size:12px;border-bottom:1px solid #153f3450;padding-bottom:10px}
