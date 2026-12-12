@@ -88,6 +88,9 @@ body.effects-paused .reel-panel{position:relative;height:80svh;min-height:430px}
 }
 @media(prefers-reduced-motion:reduce){.arrival-screen{display:none}.kinetic-track{will-change:auto}.holiday-thread path{stroke-dashoffset:0}.reel-panel{position:relative;height:75svh;min-height:430px}.reel-stage{height:auto;min-height:0;overflow:visible}.reel-progress{display:none}.hero-image{transform:none!important}}
 body.effects-paused .holiday-thread path{stroke-dashoffset:0}
+body.gallery-immersed .summary-trigger,body.gallery-immersed .mobile-nav{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(18px)}
+.mobile-nav{transition:opacity .3s ease,transform .3s ease,visibility .3s ease}
+.summary-trigger{transition:opacity .3s ease,transform .3s ease,visibility .3s ease}
 
 /* One calm motion language connects the itinerary, cards, and controls. */
 .header nav a,.header-cta,.opening-foot a,.button,.card-link,.reel-caption>a,.footer-note a{transition:color .55s ease,opacity .55s ease,background-color .55s ease,border-color .55s ease,transform .65s cubic-bezier(.2,.8,.2,1)}
