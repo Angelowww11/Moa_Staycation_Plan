@@ -7,17 +7,18 @@ import {ArrowDown,ArrowUpRight} from 'lucide-react';
 gsap.registerPlugin(ScrollTrigger,useGSAP);
 
 export function Opening({snow}){
- const [intro,setIntro]=useState(()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('manila-intro-v2'));
+ const [intro,setIntro]=useState(()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('manila-intro-v3'));
  useGSAP(()=>{
   if(!intro)return;
-  sessionStorage.setItem('manila-intro-v2','1');
+  sessionStorage.setItem('manila-intro-v3','1');
   const tl=gsap.timeline({onComplete:()=>setIntro(false)});
-  tl.from('.arrival-word span',{yPercent:110,stagger:.12,duration:.9,ease:'power3.out'})
-   .fromTo('.arrival-line',{scaleX:0},{scaleX:1,duration:2.1,ease:'none'},.3)
-   .to({}, {duration:.65})
-   .to('.arrival-screen',{yPercent:-100,duration:1.15,ease:'power3.inOut'});
+  tl.from('.arrival-word span',{yPercent:110,opacity:0,stagger:.075,duration:.72,ease:'power3.out'})
+   .fromTo('.arrival-screen p',{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.65,ease:'power2.out'},.62)
+   .fromTo('.arrival-line',{scaleX:0},{scaleX:1,duration:2.5,ease:'none'},.25)
+   .to({}, {duration:.85})
+   .to('.arrival-screen',{yPercent:-100,duration:1.25,ease:'power3.inOut'});
  },{dependencies:[intro],revertOnUpdate:true});
- return <>{intro&&<div className="arrival-screen"><div className="arrival-word" aria-label="Manila"><span>MA</span><span>NI</span><span>LA.</span></div><p>CHRISTMAS WITH THE FAMILY</p><div className="arrival-line"/><button onClick={()=>setIntro(false)}>Skip intro <ArrowUpRight size={14}/></button></div>}
+ return <>{intro&&<div className="arrival-screen"><div className="arrival-word" aria-label="Manila">{'MANILA.'.split('').map((char,i)=><span key={`${char}-${i}`}>{char}</span>)}</div><p>CHRISTMAS WITH THE FAMILY</p><div className="arrival-line"/><button onClick={()=>setIntro(false)}>Skip intro <ArrowUpRight size={14}/></button></div>}
  <section className="opening" aria-labelledby="opening-title">
   <div className="opening-caption"><span>OUR CHRISTMAS AWAY</span><span>26 DEC 2026 — 03 JAN 2027</span></div>
   <div className="kinetic-title"><h1 id="opening-title" className="sr-only">Manila, all lit up.</h1>
