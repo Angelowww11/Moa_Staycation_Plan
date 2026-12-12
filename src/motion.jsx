@@ -13,7 +13,7 @@ export function Opening({snow}){
   sessionStorage.setItem('manila-intro-v2','1');
   const tl=gsap.timeline({onComplete:()=>setIntro(false)});
   tl.from('.arrival-word span',{yPercent:110,stagger:.12,duration:.9,ease:'power3.out'})
-   .fromTo('.arrival-line',{scaleX:0},{scaleX:1,duration:1.1},0)
+   .fromTo('.arrival-line',{scaleX:0},{scaleX:1,duration:2.1,ease:'none'},.3)
    .to({}, {duration:.65})
    .to('.arrival-screen',{yPercent:-100,duration:1.15,ease:'power3.inOut'});
  },{dependencies:[intro],revertOnUpdate:true});
