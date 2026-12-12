@@ -28,7 +28,7 @@
 .cinema-hero .hero-actions{margin-top:27px}.button.primary{border-radius:30px;padding:17px 23px;background:var(--holiday-paper)}
 .hero-edition{position:absolute;right:4.2vw;bottom:35px;color:#f9ecd2;letter-spacing:.18em;font-size:9px}
 .arrival-screen{position:fixed;z-index:200;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;background:var(--holiday-pine);color:#f9ecd2;pointer-events:none}
-.arrival-word{font:400 clamp(60px,13vw,160px)/1.1 'Fraunces',serif;letter-spacing:-.06em;overflow:hidden;display:flex;width:max-content;max-width:100%;padding:.04em .13em .18em;margin:-.04em -.13em -.18em;perspective:900px}
+.arrival-word{font:400 clamp(60px,13vw,160px)/1.15 'Fraunces',serif;letter-spacing:-.06em;overflow:visible;display:flex;width:max-content;max-width:100%;padding:0;margin:0;perspective:900px}
 .arrival-word span{display:inline-block;transform-origin:center bottom;backface-visibility:hidden}.arrival-screen p{font-size:9px;letter-spacing:.3em;margin-top:25px}
 .arrival-line{position:absolute;bottom:45px;left:5vw;right:5vw;height:2px;background:var(--holiday-gold);box-shadow:0 0 9px #d5b16c66;transform:scaleX(0);transform-origin:left center;will-change:transform}
 .arrival-screen button{position:absolute;bottom:70px;right:5vw;border:1px solid #f9ecd299;border-radius:30px;color:inherit;background:none;display:flex;align-items:center;gap:12px;padding:10px 17px;pointer-events:auto;font-size:11px}

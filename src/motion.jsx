@@ -7,10 +7,9 @@ import {ArrowDown,ArrowUpRight} from 'lucide-react';
 gsap.registerPlugin(ScrollTrigger,useGSAP);
 
 export function Opening({snow}){
- const [intro,setIntro]=useState(()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('manila-intro-v3'));
+ const [intro,setIntro]=useState(()=>!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
  useGSAP(()=>{
   if(!intro)return;
-  sessionStorage.setItem('manila-intro-v3','1');
   const tl=gsap.timeline({onComplete:()=>setIntro(false)});
   tl.from('.arrival-word span',{yPercent:110,opacity:0,stagger:.075,duration:.72,ease:'power3.out'})
    .fromTo('.arrival-screen p',{autoAlpha:0,y:12},{autoAlpha:1,y:0,duration:.65,ease:'power2.out'},.62)
